@@ -1,0 +1,34 @@
+{
+  "name": "kafka-with-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev:auth": "npm run dev -w auth-service",
+    "db:migrate": "tsx scripts/db-migrate.ts"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mr-armanalam/kafka-with-microservices.git"
+  },
+  "keywords": [],
+  "author": "Arman Alam",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Mr-armanalam/kafka-with-microservices/issues"
+  },
+  "homepage": "https://github.com/Mr-armanalam/kafka-with-microservices#readme",
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}
