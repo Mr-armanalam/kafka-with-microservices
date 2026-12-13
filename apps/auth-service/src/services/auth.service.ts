@@ -1,9 +1,8 @@
-import { AppError } from "shared";
+import { AppError, signToken } from "shared";
 import { createUser, findByEmail, findById } from "../repositories/user.repo"
 import { LoginInput, RegisterInput } from "../schema/auth.schema"
 import  bcrypt  from 'bcryptjs'
 import { convertToPublicUser } from "../utils/auth.utils";
-import { signToken } from "../utils/jwt";
 
 
 export const register = async(input:RegisterInput) =>{
@@ -27,18 +26,18 @@ export const register = async(input:RegisterInput) =>{
 export const login = async (input: LoginInput) => {
     
     const user = await findByEmail(input.email);
-
+    
     if(!user) {
         throw new AppError(401, 'Invalid email or password');
     }
 
-    const valid = await bcrypt.compare(input.password, user.password_hash);
+    const valid = await bcrypt.compare(input.password, user.password_hash);  
     
     if(!valid) {
         throw new AppError(401, 'Invalid email or password');
     }
 
-    const token = signToken({userId: user.id, role: user.role});
+    const token = signToken({userId: user.id, role: user.role});  
 
     return {
         token,
@@ -48,6 +47,7 @@ export const login = async (input: LoginInput) => {
 
 
 export const getMe = async (userId: string) => {
+    
     const user = await findById(userId);
 
     if(!user) {
