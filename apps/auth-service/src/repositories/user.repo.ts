@@ -34,15 +34,21 @@ export const createUser = async (input: {
 }
 
 
-export const findById = async(id: string):Promise<User | null> => {
-    const result = await getPool().query<User>(
-        `
-        SELECT id, name, email, password_has, role, created_at
-        FROM users
-        WHERE id = $1
-        `,
-        [id]
-    );
-
-    return result.rows[0] ?? null;
-}
+export const findById = async(id: string):Promise<User | undefined | null> => {
+  try {
+      
+      const result = await getPool().query<User>(
+          `
+          SELECT id, name, email, password_hash, role, created_at
+          FROM users
+          WHERE id = $1
+          `,
+          [id]
+      ); 
+  
+      return result.rows[0] ?? null;
+    } catch (error) {
+      console.log(error)
+  }
+    
+  }
