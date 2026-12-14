@@ -18,7 +18,27 @@ export const publicRoutes = [
 const rbacRules: RbacRule[] = [
     {
         method: 'GET', path: '/auth/me', roles: ['USER', 'ADMIN']
-    }
+    },
+    {
+        method: 'POST',
+        path: '/tasks',
+        roles: ['USER', 'ADMIN']
+    },
+    {
+        method: 'GET',
+        path: '/tasks',
+        roles: ['USER', 'ADMIN']
+    },
+    {
+        method: 'GET',
+        path: '/tasks/:id',
+        roles: ['USER', 'ADMIN']
+    },
+    {
+        method: 'DELETE',
+        path: '/tasks/:id',
+        roles: ['ADMIN']
+    },
 ]
 
 
