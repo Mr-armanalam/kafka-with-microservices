@@ -39,6 +39,16 @@ const rbacRules: RbacRule[] = [
         path: '/tasks/:id',
         roles: ['ADMIN']
     },
+    {
+        method: 'POST',
+        path: '/tasks/:taskId/attachments',
+        roles: ['USER', 'ADMIN']
+    },
+    {
+        method: 'GET',
+        path: '/tasks/:taskId/attachments',
+        roles: ['USER', 'ADMIN']
+    },
 ]
 
 
