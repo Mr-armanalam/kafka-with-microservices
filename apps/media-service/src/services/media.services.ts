@@ -1,0 +1,58 @@
+import { AppError } from "shared";
+import * as attachmentRepo from '../repositories/media.repository'
+import { uploadbuffer } from "../utils/storage";
+import { convertToPublicMediaAttachment } from "../utils/media.utils";
+
+
+const assertTaskAccess = async(
+    taskId: string,
+    userId: string,
+    role: string
+) => {
+    const task = await attachmentRepo.findTaskAccess(taskId);
+
+    if(!task) {
+        throw new AppError(404, 'Task not found')
+    }
+
+    if (role !== 'ADMIN' && task.created_by !== userId) {
+        throw new AppError(403, 'Forbidden')
+    }
+
+
+}
+
+export const uploadAttachment = async(input: {
+    taskId: string;
+    userId: string;
+    role: string;
+    file?: Express.Multer.File
+}) => {
+    if(!input.file) {
+        throw new AppError(400, 'Image file is required')
+    }
+
+    await assertTaskAccess(input.taskId, input.userId, input.role);
+
+    const uploaded = await uploadbuffer(
+        input.file.buffer,
+        input.file.mimetype || "image/jpeg"
+    )
+
+    const attachment = await attachmentRepo.createAttachement({
+        taskId: input.taskId,
+        imageUrl: uploaded.imageUrl,
+        publicId: uploaded.publicId,
+        uploadedBy: input.userId
+    })
+
+    return convertToPublicMediaAttachment(attachment);
+}
+
+
+export const listAttachments = async (taskId: string, userId: string, role: string) => {
+    await assertTaskAccess(taskId, userId, role);
+    const rows = await attachmentRepo.listByTaskId(taskId);
+
+    return rows.map(convertToPublicMediaAttachment)
+}

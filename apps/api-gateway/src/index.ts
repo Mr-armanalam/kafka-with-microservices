@@ -15,6 +15,7 @@ config({path: resolve(process.cwd(), '../../.env')})
 const PORT = process.env.PORT || 3000;
 const AUTH_SERVICE_URL = process.env.AUTH_SERVICE_URL || 'http://localhost:3001';
 const TASK_SERVICE_URL = process.env.TASK_SERVICE_URL || 'http://localhost:3002';
+const MEDIA_SERVICE_URL = process.env.MEDIA_SERVICE_URL || 'http://localhost:3003';
 
 const app = express();
 
@@ -47,13 +48,27 @@ app.use("/auth",
     })
 );
 
+const taskProxy = createProxyMiddleware({
+    target: TASK_SERVICE_URL,
+    changeOrigin: true,
+    pathRewrite: (path) => `/tasks${path}`
+});
+
+const mediaProxy = createProxyMiddleware({
+    target: MEDIA_SERVICE_URL,
+    changeOrigin: true,
+    pathRewrite: (path) => `/tasks${path}`
+})
+
 app.use('/tasks',
     gatewayAuth,
-    createProxyMiddleware({
-        target: TASK_SERVICE_URL,
-        changeOrigin: true,
-        pathRewrite: (path) => `/tasks${path}`
-    })
+   (req, res, next ) => {
+    if(req.path.includes('/attachments')){
+        return mediaProxy(req, res, next)
+    }
+
+    return taskProxy(req, res, next)
+   }
 )
 
 app.use((_req, _res, next) => {

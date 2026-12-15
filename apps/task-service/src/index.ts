@@ -5,7 +5,7 @@ import { AppError, errorHandler, httpLogger, logger, requireGatewaySecret, succe
 import taskRoutes from './routes/task.route'
 
 
-config({ path: resolve(process.cwd(), './env')})
+config({ path: resolve(process.cwd(), '.env')})
 config({ path: resolve(process.cwd(), '../../.env')});
 
 const PORT = process.env.TASK_PORT || 3002;
