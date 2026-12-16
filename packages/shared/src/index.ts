@@ -10,6 +10,6 @@ export { signToken, verifyToken } from './auth/jwt'
 export { requireGatewaySecret } from "./auth/gatewayAuth";
 export { TOPICS } from './kafka/topics'
 export { createKafkaClient } from './kafka/client';
-export { createConsumer } from './kafka/consumers'
+export { createConsumer, runConsumer } from './kafka/consumers'
 export {createProducer, publishJson, publishJsonSafe } from './kafka/producers';
 
